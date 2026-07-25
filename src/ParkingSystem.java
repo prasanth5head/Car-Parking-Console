@@ -13,9 +13,10 @@ public class ParkingSystem {
                     while (queue.size() < CAPACITY) {
                         String car = "Car" + (queue.size() + 1);
                         queue.add(car);
-                        System.out.println("[PRODUCER] Added " + car + " to Parking... (Occupancy: " + queue.size() + "/" + CAPACITY + ")");
+                        System.out.println("[PRODUCER] Added " + car + " to Parking... (Occupancy: " + queue.size()
+                                + "/" + CAPACITY + ")");
                         try {
-                            Thread.sleep(500); 
+                            Thread.sleep(500);
                         } catch (InterruptedException e) {
                             System.err.println("Producer thread interrupted: " + e.getMessage());
                             Thread.currentThread().interrupt();
@@ -27,7 +28,7 @@ public class ParkingSystem {
                     System.out.println("----------------------------------------------");
                     queue.notifyAll();
                     try {
-                        queue.wait(); 
+                        queue.wait();
                     } catch (InterruptedException e) {
                         System.err.println("Producer thread interrupted: " + e.getMessage());
                         Thread.currentThread().interrupt();
@@ -54,7 +55,8 @@ public class ParkingSystem {
                     }
                     while (!queue.isEmpty()) {
                         String car = queue.remove();
-                        System.out.println("[CONSUMER] Removed " + car + " from Parking... (Remaining: " + queue.size() + "/" + CAPACITY + ")");
+                        System.out.println("[CONSUMER] Removed " + car + " from Parking... (Remaining: " + queue.size()
+                                + "/" + CAPACITY + ")");
                         try {
                             Thread.sleep(2000);
                         } catch (InterruptedException e) {

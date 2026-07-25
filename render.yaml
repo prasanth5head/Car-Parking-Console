@@ -1,0 +1,6 @@
+services:
+  - type: worker
+    name: car-parking-console
+    env: docker
+    dockerfilePath: ./Dockerfile
+    plan: free
